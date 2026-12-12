@@ -19,12 +19,13 @@
             </div>
         </div>
 
-        <!-- Navigation links for sections added across later parts -->
+        <!-- Navigation links -->
         <nav>
             <a href="#dashboard">Dashboard</a>
             <a href="#fleet">Fleet</a>
             <a href="#telemetry">Telemetry</a>
             <a href="#alerts">Alerts</a>
+            <a href="#rover-media">Rover Media</a>
         </nav>
 
         <!-- System status, clock and dispatch button -->
@@ -32,16 +33,20 @@
             <span class="online-dot"></span>
             <span>SYSTEM ONLINE</span>
             <strong id="clock">--:--:--</strong>
-            <button id="dispatch-open" type="button">+ Dispatch Mission</button>
+            <button id="dispatch-open" type="button">
+                + Dispatch Mission
+            </button>
         </div>
+
     </header>
 
-    <!-- ================= PART 3: MAIN DASHBOARD ================= -->
-    <!-- New in Part 3: all upcoming dashboard sections go inside main. -->
+
+    <!-- ================= MAIN DASHBOARD ================= -->
+
     <main class="page">
 
-        <!-- ================= PART 3: KPI CARDS ================= -->
-        <!-- Part 5 calculates three KPI values; alerts remain a placeholder. -->
+        <!-- ================= KPI CARDS ================= -->
+
         <section class="kpi-grid" aria-label="Dashboard key performance indicators">
 
             <article class="kpi-card">
@@ -70,30 +75,47 @@
 
         </section>
 
-        <!-- ================= PART 4: DASHBOARD HEADING ================= -->
+
+        <!-- ================= DASHBOARD HEADING ================= -->
+
         <section id="dashboard" class="section-heading">
+
             <div>
                 <h2>Fleet Overview</h2>
                 <p>Monitor all campus rover activities.</p>
             </div>
+
             <span class="live-tag">● LIVE MONITORING</span>
+
         </section>
 
-        <!-- ================= PART 4: FLEET MANAGEMENT ================= -->
+
+        <!-- ================= FLEET MANAGEMENT ================= -->
+
         <section class="panel" id="fleet">
+
             <div class="panel-title">
+
                 <div>
                     <h2>Fleet Management</h2>
                     <p>Campus rover information</p>
                 </div>
-                <!-- Part 5: Search filters the fleet by rover ID or zone. -->
-                <input type="search" id="rover-search"
-                       placeholder="Search rover or zone..." aria-label="Search rover or zone">
+
+                <input
+                    type="search"
+                    id="rover-search"
+                    placeholder="Search rover or zone..."
+                    aria-label="Search rover or zone">
+
             </div>
 
-            <!-- Scrollable rover information table -->
+
+            <!-- Rover information table -->
+
             <div class="table-container">
+
                 <table>
+
                     <thead>
                         <tr>
                             <th>Rover ID</th>
@@ -105,19 +127,76 @@
                             <th>Speed</th>
                         </tr>
                     </thead>
-                    <!-- Part 5: JavaScript generates the rover records. -->
+
                     <tbody id="fleet-body"></tbody>
+
                 </table>
+
             </div>
+
             <p class="table-note">
                 Select a rover row to view its sensor readings and telemetry history.
             </p>
+
         </section>
 
+
+        <!-- ================= ROVER MEDIA SECTION ================= -->
+
+        <section class="panel rover-media" id="rover-media">
+
+            <div class="panel-title">
+
+                <div>
+                    <h2>Rover Media</h2>
+                    <p>Model image and demonstration video</p>
+                </div>
+
+            </div>
+
+
+            <div class="media-container">
+
+                <!-- Rover Image -->
+
+                <div class="media-card">
+
+                    <img
+                        src="rover_model.webp"
+                        alt="NETRA Campus Rover">
+
+                </div>
+
+
+                <!-- Rover Video -->
+
+                <div class="media-card">
+
+                    <video controls poster="rover_model.webp">
+
+                        <source
+                            src="rover_demo.mp4"
+                            type="video/mp4">
+
+                        Your browser does not support video.
+
+                    </video>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
         <!-- Parts 6–16 continue here. -->
+
     </main>
 
-    <!-- ================= PART 2: LIVE CLOCK ================= -->
+
+    <!-- ================= JAVASCRIPT CONNECTION ================= -->
+
     <script src="script.js"></script>
+
 </body>
 </html>
